@@ -1,0 +1,181 @@
+import 'package:flutter/material.dart';
+
+
+void main() {
+  runApp(const MyApp());
+}
+
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Login Demo',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const LoginPage(),
+    );
+  }
+}
+
+
+class LoginPage extends StatelessWidget {
+  const LoginPage({super.key});
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Custom App Logo from assets
+                Image.asset(
+                  'assets/images/flutter-logo.png', // change to your logo path
+                  height: 100,
+                ),
+                const SizedBox(height: 32),
+
+
+                // Username TextField
+                TextField(
+                  decoration: InputDecoration(
+                    labelText: 'Username',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    prefixIcon: const Icon(Icons.person),
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+
+                // Password TextField
+                TextField(
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    labelText: 'Password',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    prefixIcon: const Icon(Icons.lock),
+                  ),
+                ),
+                const SizedBox(height: 24),
+
+
+                // Login Button
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      // TODO: Implement login logic
+                    },
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text(
+                      "Login",
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+
+                // Privacy Policy and Terms
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () {
+                        // Navigate to Privacy Policy
+                      },
+                      child: const Text("Privacy Policy"),
+                    ),
+                    const Text(" • "),
+                    TextButton(
+                      onPressed: () {
+                        // Navigate to Terms of Service
+                      },
+                      child: const Text("Terms of Service"),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+
+
+class TugasPraktikum extends StatelessWidget {
+  const TugasPraktikum({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        backgroundColor: Colors.white,
+        body: Container(
+            // ignore: prefer_const_constructors
+            child: Column(
+          children: [
+            Image.asset(
+              'assets/images/gunung-ungaran.jpeg',
+              height: 200,
+            ),
+            const Row(
+              children: [
+                Column(
+                  children: [
+                    Text("Telaga Warna Dieng"),
+                    Text("Wonosobo, Jawa Tengah")
+                  ],
+                ),
+                Center(
+                  child: Icon(Icons.star),
+                ),
+                Center(
+                  child: Text("41"),
+                )
+              ],
+            ),
+            const Row(
+              children: [
+                Column(children: [
+                  Icon(Icons.call),
+                  Text("Call"),
+                ]),
+                Column(children: [
+                  Icon(Icons.arrow_outward_rounded),
+                  Text("Route"),
+                ]),
+                Column(children: [
+                  Icon(Icons.share),
+                  Text("Share"),
+                ]),
+              ],
+            ),
+            const Text("Telaga Warna adalah salah satu objek wisata yang berada di kawasan Dataran Tinggi Dieng, Kabupaten Wonosobo, Jawa Tengah. Telaga ini merupakan salah satu destinasi wisata andalan di Kabupaten Wonosobo.")
+          ],
+        )));
+  }
+}
